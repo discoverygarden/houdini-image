@@ -11,7 +11,7 @@ cannot change a PDF's resolution (FJM2-25).
 
 Port 8080, health at `/healthcheck`.
 - `X-Islandora-Args` is validated against `^[a-zA-Z0-9._\-:/@ =]+$`; set `SCYLLARIDAE_ALLOW_INSECURE_ARGS=true` to disable.
-- The build log lists every installed package as `DGI-PKG <arch> apk <name> <version>`, and the same manifest is baked into the image at `/etc/dgi-pkg-manifest` (root-only, mode 600; the build fails if it is empty).
+- The build log lists every installed package as `DGI-PKG <arch> apk <name> <version> <origin>` (origin = the source package, which CVE databases index), and the same manifest is baked into the image at `/etc/dgi-pkg-manifest` (root-only, mode 600; the build fails if it is empty).
 - The manifest also has `DGI-PKG <arch> src scyllaridae <version>`: the binary reports only `(devel)`, so CI reads the version isle-buildkit pins for the base tag and passes it as the `SCYLLARIDAE_VERSION` build arg (required; a local `docker build` needs `--build-arg SCYLLARIDAE_VERSION=<x.y.z>`).
 - Deployed via the `crayfish` helm chart (`houdini.enabled`), see SEC-3109.
 
